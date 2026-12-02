@@ -1,0 +1,69 @@
+<section class="dropzone-stage">
+  @if (workbook.errorMessage(); as error) {
+    <div class="error-sticky" role="alert">
+      <span>⚠️ {{ error }}</span>
+      <button
+        type="button"
+        class="dismiss-btn"
+        (click)="workbook.errorMessage.set(null)"
+        aria-label="Dismiss error"
+      >
+        ×
+      </button>
+    </div>
+  }
+
+  <div
+    class="dropzone-card sketch-card"
+    [class.is-dragover]="isDragOver()"
+    (dragover)="onDragOver($event)"
+    (dragleave)="onDragLeave($event)"
+    (drop)="onDrop($event)"
+  >
+    <span class="corner-note sketch-badge">Zero Backend · Pure Browser Magic</span>
+
+    <div class="dropzone-icon" aria-hidden="true">📒</div>
+
+    <h2 class="dropzone-heading font-hand">
+      Drop your spreadsheet onto the sketchpad!
+    </h2>
+    <p class="dropzone-desc">
+      Supports <strong>.xlsx</strong>, <strong>.xls</strong>, and <strong>.csv</strong> files.
+      Read, filter, sort, edit cells inline, and download your updated workbook — all locally in memory.
+    </p>
+
+    <input
+      #fileInput
+      type="file"
+      accept=".xlsx,.xls,.csv"
+      class="sr-only-input"
+      (change)="onFileSelected($event)"
+      aria-label="Choose spreadsheet file"
+    />
+
+    <div class="dropzone-cta">
+      <button type="button" class="sketch-btn sketch-btn--blue" (click)="openFilePicker()">
+        📁 Choose Spreadsheet File
+      </button>
+      <span class="or-scribble font-hand">or</span>
+      <button type="button" class="sketch-btn sketch-btn--yellow" (click)="onLoadSample()">
+        🎨 Load Sample Sketchbook (.xlsx)
+      </button>
+    </div>
+
+    <div class="sticky-notes-row">
+      <article class="mini-note mini-note--yellow">
+        <h3 class="font-hand">1. Multi-Sheet Tabs</h3>
+        <p>Flip across every worksheet tab or doodle a brand-new blank tab.</p>
+      </article>
+      <article class="mini-note mini-note--mint">
+        <h3 class="font-hand">2. Click &amp; Edit Inline</h3>
+        <p>Tweak cells, add or delete rows &amp; columns, search, and A–Z sort.</p>
+      </article>
+      <article class="mini-note mini-note--coral">
+        <h3 class="font-hand">3. Export Updated .xlsx</h3>
+        <p>Track unsaved edits live and export a clean multi-sheet Excel file.</p>
+      </article>
+    </div>
+  </div>
+</section>

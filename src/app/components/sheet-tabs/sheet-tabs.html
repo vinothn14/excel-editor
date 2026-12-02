@@ -1,0 +1,44 @@
+<nav class="sheet-tabs-bar" aria-label="Worksheet tabs">
+  <div class="tabs-scroll" role="tablist">
+    @for (name of workbook.sheetNames(); track name; let idx = $index) {
+      <div
+        class="tab-wrapper"
+        [class.is-active]="workbook.activeSheet() === name"
+        [attr.data-tone]="getTabTone(idx)"
+      >
+        <button
+          type="button"
+          role="tab"
+          class="sheet-tab font-hand"
+          [attr.aria-selected]="workbook.activeSheet() === name"
+          (click)="onSelectSheet(name)"
+        >
+          <span class="tab-dot" aria-hidden="true"></span>
+          <span class="tab-label">{{ name }}</span>
+        </button>
+
+        @if (workbook.sheetNames().length > 1) {
+          <button
+            type="button"
+            class="tab-close"
+            (click)="onDeleteSheet($event, name)"
+            [attr.aria-label]="'Remove sheet ' + name"
+            title="Remove sheet"
+          >
+            ×
+          </button>
+        }
+      </div>
+    }
+
+    <button type="button" class="sketch-btn sketch-btn--sm add-sheet-btn" (click)="onAddSheet()">
+      + New Sheet
+    </button>
+  </div>
+
+  <div class="sheet-stats font-label" aria-live="polite">
+    <span>{{ workbook.workbookStats().visibleRows }} / {{ workbook.workbookStats().totalRows }} rows</span>
+    <span>·</span>
+    <span>{{ workbook.workbookStats().totalColumns }} cols</span>
+  </div>
+</nav>

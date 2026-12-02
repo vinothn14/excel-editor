@@ -1,0 +1,143 @@
+.sketch-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding: 0.9rem 1.25rem;
+  background: var(--paper-card);
+}
+
+.brand-cluster {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.brand-logo {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-yellow);
+  border: var(--border-ink);
+  border-radius: 12px 9px 13px 10px;
+  box-shadow: 3px 3px 0px var(--ink);
+  transform: rotate(-3deg);
+  flex-shrink: 0;
+}
+
+.brand-grid-icon {
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 2.15rem;
+  font-weight: 700;
+  line-height: 0.95;
+  position: relative;
+  z-index: 1;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: -2px;
+    right: -4px;
+    bottom: 2px;
+    height: 10px;
+    background: var(--accent-yellow);
+    z-index: -1;
+    border-radius: 4px;
+    transform: rotate(-0.8deg);
+  }
+}
+
+.brand-tag {
+  background: var(--accent-blue);
+  color: #fff;
+  font-size: 0.85rem;
+  transform: rotate(2deg);
+}
+
+.brand-subtitle {
+  margin: 0.2rem 0 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.status-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.file-pill,
+.dirty-pill,
+.clean-pill,
+.saved-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.65rem;
+  font-family: var(--font-label);
+  font-size: 0.92rem;
+  border: var(--border-ink);
+  border-radius: 8px 10px 9px 11px;
+  box-shadow: var(--shadow-sketch-sm);
+}
+
+.file-pill {
+  background: var(--paper-muted);
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dirty-pill {
+  background: var(--accent-coral);
+  color: #fff;
+  transform: rotate(-1deg);
+}
+
+.saved-pill {
+  background: var(--accent-mint);
+}
+
+.clean-pill {
+  background: var(--accent-yellow);
+}
+
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.sr-only-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}

@@ -1,0 +1,82 @@
+<header class="sketch-header sketch-card">
+  <div class="brand-cluster">
+    <div class="brand-logo" aria-hidden="true">
+      <span class="brand-grid-icon">⊞</span>
+    </div>
+    <div class="brand-copy">
+      <div class="title-row">
+        <h1 class="brand-title font-hand">SketchSheet</h1>
+        <span class="sketch-badge brand-tag">100% Client-Side</span>
+      </div>
+      <p class="brand-subtitle">
+        Playful Excel &amp; CSV sketchbook powered by Angular Signals &amp; SheetJS
+      </p>
+    </div>
+  </div>
+
+  <div class="header-actions">
+    <input
+      #headerFileInput
+      type="file"
+      accept=".xlsx,.xls,.csv"
+      class="sr-only-input"
+      (change)="onFileSelected($event)"
+      aria-label="Upload Excel or CSV file"
+    />
+
+    @if (workbook.hasWorkbook()) {
+      <div class="status-pills">
+        <span class="file-pill" [title]="workbook.fileName() ?? ''">
+          📄 {{ workbook.fileName() }}
+        </span>
+
+        @if (workbook.isDirty()) {
+          <span class="dirty-pill" data-testid="dirty-badge">
+            ✏️ {{ workbook.dirtyEditCount() }} unsaved
+            {{ workbook.dirtyEditCount() === 1 ? 'edit' : 'edits' }}
+          </span>
+        } @else if (workbook.lastExportedFile()) {
+          <span class="saved-pill">
+            ✅ Saved {{ workbook.lastExportedFile() }}
+          </span>
+        } @else {
+          <span class="clean-pill">✨ Ready</span>
+        }
+      </div>
+
+      <div class="button-group">
+        <button type="button" class="sketch-btn sketch-btn--sm" (click)="openFilePicker()">
+          📂 Open File
+        </button>
+        <button
+          type="button"
+          class="sketch-btn sketch-btn--sm sketch-btn--yellow"
+          (click)="onLoadSample()"
+        >
+          🎨 Load Sample Sketchbook (.xlsx)
+        </button>
+        <button
+          type="button"
+          class="sketch-btn sketch-btn--sm sketch-btn--mint export-btn"
+          (click)="onExport()"
+        >
+          ⬇️ Export Updated .xlsx
+        </button>
+        <button
+          type="button"
+          class="sketch-btn sketch-btn--sm"
+          (click)="onCloseWorkbook()"
+          title="Return to upload screen"
+        >
+          ↩️ Reset
+        </button>
+      </div>
+    } @else {
+      <div class="button-group">
+        <button type="button" class="sketch-btn sketch-btn--yellow" (click)="onLoadSample()">
+          🎨 Load Sample Sketchbook (.xlsx)
+        </button>
+      </div>
+    }
+  </div>
+</header>

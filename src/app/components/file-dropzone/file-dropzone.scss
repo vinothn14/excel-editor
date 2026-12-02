@@ -1,0 +1,140 @@
+.dropzone-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.error-sticky {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--accent-coral);
+  color: #fff;
+  font-weight: 600;
+  border: var(--border-ink);
+  border-radius: 10px 12px 9px 11px;
+  box-shadow: var(--shadow-sketch);
+}
+
+.dismiss-btn {
+  border: var(--border-ink);
+  background: var(--paper-card);
+  color: var(--ink);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dropzone-card {
+  position: relative;
+  padding: 2.5rem 1.75rem 2rem;
+  text-align: center;
+  border-style: dashed;
+  border-width: 3px;
+  transition:
+    transform 0.14s ease,
+    background-color 0.16s ease,
+    box-shadow 0.14s ease;
+
+  &.is-dragover {
+    background: var(--accent-yellow);
+    transform: translate(2px, 2px);
+    box-shadow: var(--shadow-sketch-sm);
+  }
+}
+
+.corner-note {
+  position: absolute;
+  top: -14px;
+  right: 1.5rem;
+  background: var(--accent-mint);
+  transform: rotate(2.2deg);
+}
+
+.dropzone-icon {
+  font-size: 3.1rem;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.dropzone-heading {
+  margin: 0;
+  font-size: 2.35rem;
+  line-height: 1.05;
+}
+
+.dropzone-desc {
+  margin: 0.65rem auto 1.5rem;
+  max-width: 600px;
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.dropzone-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+}
+
+.or-scribble {
+  font-size: 1.5rem;
+  color: var(--ink-soft);
+  transform: rotate(-6deg);
+}
+
+.sticky-notes-row {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+  text-align: left;
+}
+
+.mini-note {
+  padding: 0.9rem 1rem;
+  border: var(--border-ink);
+  border-radius: 10px 13px 9px 12px;
+  box-shadow: 3px 3px 0px var(--ink);
+
+  h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1.45rem;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.4;
+  }
+
+  &--yellow {
+    background: var(--accent-yellow);
+    transform: rotate(-1deg);
+  }
+
+  &--mint {
+    background: var(--accent-mint);
+    transform: rotate(0.8deg);
+  }
+
+  &--coral {
+    background: #ffd6d6;
+    transform: rotate(-0.6deg);
+  }
+}
+
+.sr-only-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}

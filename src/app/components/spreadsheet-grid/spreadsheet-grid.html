@@ -1,0 +1,196 @@
+<section class="grid-workspace sketch-card">
+  <div class="grid-toolbar">
+    <div class="search-box">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input
+        type="search"
+        class="sketch-input search-input"
+        placeholder="Filter rows by keyword..."
+        [value]="workbook.searchQuery()"
+        (input)="onSearchInput($event)"
+        aria-label="Filter rows by keyword"
+      />
+      @if (workbook.searchQuery()) {
+        <button
+          type="button"
+          class="sketch-btn sketch-btn--sm"
+          (click)="clearSearch()"
+          aria-label="Clear search filter"
+        >
+          Clear
+        </button>
+      }
+    </div>
+
+    <div class="toolbar-controls">
+      <button
+        type="button"
+        class="sketch-btn sketch-btn--sm"
+        [class.sketch-btn--yellow]="workbook.useFirstRowAsHeaders()"
+        (click)="workbook.toggleFirstRowHeaders()"
+        [attr.aria-pressed]="workbook.useFirstRowAsHeaders()"
+      >
+        {{ workbook.useFirstRowAsHeaders() ? '✓ First Row Headers' : 'A, B, C Headers' }}
+      </button>
+
+      @if (workbook.sortState(); as activeSort) {
+        <button
+          type="button"
+          class="sketch-btn sketch-btn--sm sketch-btn--coral"
+          (click)="workbook.clearSort()"
+          title="Clear active column sort"
+        >
+          ✕ Reset Sort ({{ activeSort.direction === 'asc' ? 'A–Z' : 'Z–A' }})
+        </button>
+      }
+
+      <button
+        type="button"
+        class="sketch-btn sketch-btn--sm sketch-btn--mint"
+        (click)="workbook.addRow()"
+      >
+        + Add Row
+      </button>
+
+      <button
+        type="button"
+        class="sketch-btn sketch-btn--sm sketch-btn--blue"
+        (click)="workbook.addColumn()"
+      >
+        + Add Column
+      </button>
+    </div>
+  </div>
+
+  <div class="table-scroll">
+    <table class="sketch-table">
+      <thead>
+        <tr>
+          <th class="row-gutter-header" scope="col">#</th>
+          @for (col of workbook.columns(); track col.colIndex) {
+            <th scope="col" class="col-header" [class.is-sorted]="isSortedCol(col.colIndex)">
+              <div class="col-header-inner">
+                <span class="col-letter">{{ col.letter }}</span>
+
+                @if (workbook.useFirstRowAsHeaders() && isEditing(0, col.colIndex)) {
+                  <input
+                    #activeCellInput
+                    type="text"
+                    class="cell-editor header-editor"
+                    [value]="draftValue()"
+                    (input)="onDraftInput($event)"
+                    (blur)="commitEdit(0, col.colIndex)"
+                    (keydown)="onInputKeydown($event, 0, col.colIndex)"
+                    aria-label="Edit column header"
+                  />
+                } @else {
+                  <button
+                    type="button"
+                    class="header-label-btn"
+                    [class.is-editable]="workbook.useFirstRowAsHeaders()"
+                    (click)="startHeaderEditing(col.colIndex)"
+                    [title]="
+                      workbook.useFirstRowAsHeaders()
+                        ? 'Click to rename column header'
+                        : 'Column ' + col.letter
+                    "
+                  >
+                    {{ col.label }}
+                  </button>
+                }
+
+                <button
+                  type="button"
+                  class="sort-btn"
+                  [class.is-active]="isSortedCol(col.colIndex)"
+                  (click)="workbook.toggleSort(col.colIndex)"
+                  [attr.aria-label]="'Sort column ' + col.label"
+                  title="Toggle A–Z / Z–A sort"
+                >
+                  {{ getSortIndicator(col.colIndex) }}
+                </button>
+              </div>
+            </th>
+          }
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (row of workbook.dataRows(); track row.originalRowIndex) {
+          <tr class="data-row">
+            <th scope="row" class="row-gutter">
+              <span class="row-num">{{ row.displayRowNumber }}</span>
+              <button
+                type="button"
+                class="delete-row-btn"
+                (click)="workbook.deleteRow(row.originalRowIndex)"
+                [attr.aria-label]="'Delete row ' + row.displayRowNumber"
+                title="Delete row"
+              >
+                ×
+              </button>
+            </th>
+
+            @for (cell of row.cells; track $index; let colIdx = $index) {
+              <td
+                class="data-cell"
+                [class.is-editing]="isEditing(row.originalRowIndex, colIdx)"
+                [class.is-numeric]="isNumeric(cell)"
+                (click)="startEditing(row.originalRowIndex, colIdx, cell)"
+              >
+                @if (isEditing(row.originalRowIndex, colIdx)) {
+                  <input
+                    #activeCellInput
+                    type="text"
+                    class="cell-editor"
+                    [value]="draftValue()"
+                    (input)="onDraftInput($event)"
+                    (blur)="commitEdit(row.originalRowIndex, colIdx)"
+                    (keydown)="onInputKeydown($event, row.originalRowIndex, colIdx)"
+                    [attr.aria-label]="'Edit cell row ' + row.displayRowNumber + ' column ' + (colIdx + 1)"
+                  />
+                } @else {
+                  <div
+                    class="cell-display"
+                    tabindex="0"
+                    (keydown.enter)="startEditing(row.originalRowIndex, colIdx, cell)"
+                  >
+                    {{ formatCell(cell) }}
+                  </div>
+                }
+              </td>
+            }
+          </tr>
+        } @empty {
+          <tr>
+            <td [attr.colspan]="workbook.columns().length + 1" class="empty-grid-cell">
+              <div class="empty-sticky">
+                @if (workbook.searchQuery()) {
+                  <p class="font-hand empty-title">
+                    No rows match "{{ workbook.searchQuery() }}"!
+                  </p>
+                  <button type="button" class="sketch-btn sketch-btn--sm" (click)="clearSearch()">
+                    Reset Search Filter
+                  </button>
+                } @else {
+                  <p class="font-hand empty-title">This sheet is a blank sketchpad!</p>
+                  <button
+                    type="button"
+                    class="sketch-btn sketch-btn--sm sketch-btn--mint"
+                    (click)="workbook.addRow()"
+                  >
+                    + Add First Row
+                  </button>
+                }
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <footer class="grid-footer">
+    <span class="tip-pill">💡 Click any cell (or header) to edit inline · Enter saves · Esc cancels</span>
+  </footer>
+</section>

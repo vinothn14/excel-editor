@@ -1,0 +1,113 @@
+.sheet-tabs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0 0.35rem;
+}
+
+.tabs-scroll {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.tab-wrapper {
+  display: inline-flex;
+  align-items: center;
+  border: var(--border-ink);
+  border-bottom: none;
+  border-radius: 12px 14px 0 0;
+  background: var(--paper-muted);
+  box-shadow: 3px -1px 0px var(--ink);
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.1s ease,
+    background-color 0.14s ease;
+
+  &:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 0px 0px var(--ink);
+  }
+
+  &.is-active {
+    transform: translateY(-3px);
+    box-shadow: 4px 0px 0px var(--ink);
+    z-index: 2;
+
+    &[data-tone='yellow'] {
+      background: var(--accent-yellow);
+    }
+
+    &[data-tone='mint'] {
+      background: var(--accent-mint);
+    }
+
+    &[data-tone='blue'] {
+      background: var(--accent-blue);
+      color: #fff;
+    }
+
+    &[data-tone='coral'] {
+      background: var(--accent-coral);
+      color: #fff;
+    }
+  }
+}
+
+.sheet-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.9rem;
+  background: transparent;
+  border: none;
+  font-size: 1.32rem;
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+}
+
+.tab-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: var(--paper-card);
+  flex-shrink: 0;
+}
+
+.tab-close {
+  border: none;
+  background: transparent;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0.25rem 0.5rem 0.25rem 0.1rem;
+  cursor: pointer;
+  opacity: 0.72;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.add-sheet-btn {
+  margin-bottom: 0.25rem;
+  background: var(--paper-card);
+}
+
+.sheet-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.65rem;
+  margin-bottom: 0.25rem;
+  font-size: 0.95rem;
+  background: var(--paper-card);
+  border: var(--border-ink);
+  border-radius: 8px 10px 9px 11px;
+  box-shadow: var(--shadow-sketch-sm);
+}

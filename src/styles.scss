@@ -1,0 +1,177 @@
+:root {
+  --paper-bg: #fffdf7;
+  --paper-card: #ffffff;
+  --paper-muted: #f7f3e6;
+  --ink: #1e1e24;
+  --ink-soft: #4e4e58;
+  --accent-yellow: #ffe66d;
+  --accent-mint: #6bcb77;
+  --accent-coral: #ff6b6b;
+  --accent-blue: #4d96ff;
+  --accent-lilac: #d8c8ff;
+
+  --border-ink: 2px solid var(--ink);
+  --shadow-sketch: 4px 4px 0px var(--ink);
+  --shadow-sketch-sm: 2px 2px 0px var(--ink);
+  --shadow-sketch-lg: 6px 6px 0px var(--ink);
+
+  --font-hand: 'Caveat', 'Patrick Hand', cursive;
+  --font-label: 'Patrick Hand', 'Caveat', cursive;
+  --font-body: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+
+  --radius-sketch: 10px 14px 12px 9px;
+  --radius-pill: 999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  color: var(--ink);
+  font-family: var(--font-body);
+  background-color: var(--paper-bg);
+  background-image: radial-gradient(rgba(30, 30, 36, 0.16) 1.15px, transparent 1.15px);
+  background-size: 20px 20px;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font-family: inherit;
+  color: inherit;
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+.font-label {
+  font-family: var(--font-label);
+}
+
+.sketch-card {
+  background: var(--paper-card);
+  border: var(--border-ink);
+  border-radius: var(--radius-sketch);
+  box-shadow: var(--shadow-sketch);
+}
+
+.sketch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  font-family: var(--font-label);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  background: var(--paper-card);
+  color: var(--ink);
+  border: var(--border-ink);
+  border-radius: 10px 12px 9px 11px;
+  box-shadow: var(--shadow-sketch);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.1s ease,
+    background-color 0.15s ease;
+
+  &:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0px var(--ink);
+  }
+
+  &:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: var(--shadow-sketch-sm);
+  }
+
+  &:focus-visible {
+    outline: 3px dashed var(--accent-blue);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.52;
+    cursor: not-allowed;
+    box-shadow: var(--shadow-sketch-sm);
+  }
+
+  &--yellow {
+    background: var(--accent-yellow);
+  }
+
+  &--mint {
+    background: var(--accent-mint);
+  }
+
+  &--coral {
+    background: var(--accent-coral);
+  }
+
+  &--blue {
+    background: var(--accent-blue);
+    color: #ffffff;
+  }
+
+  &--sm {
+    padding: 0.35rem 0.72rem;
+    font-size: 0.96rem;
+    box-shadow: 3px 3px 0px var(--ink);
+
+    &:hover:not(:disabled) {
+      box-shadow: 4px 4px 0px var(--ink);
+    }
+
+    &:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+  }
+}
+
+.sketch-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  font-family: var(--font-label);
+  font-size: 0.95rem;
+  border: var(--border-ink);
+  border-radius: 8px 11px 9px 10px;
+  box-shadow: var(--shadow-sketch-sm);
+  background: var(--accent-yellow);
+  transform: rotate(-1.5deg);
+}
+
+.sketch-input {
+  background: var(--paper-card);
+  border: var(--border-ink);
+  border-radius: 9px 11px 10px 8px;
+  box-shadow: var(--shadow-sketch-sm);
+  padding: 0.45rem 0.75rem;
+  font-size: 0.95rem;
+  color: var(--ink);
+  transition: box-shadow 0.12s ease, transform 0.12s ease;
+
+  &:focus {
+    outline: none;
+    box-shadow: 3px 3px 0px var(--accent-blue);
+    transform: translate(-1px, -1px);
+  }
+
+  &::placeholder {
+    color: var(--ink-soft);
+    opacity: 0.78;
+  }
+}

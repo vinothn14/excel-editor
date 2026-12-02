@@ -1,0 +1,25 @@
+.sketchbook-shell {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.inline-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 1rem;
+  background: var(--accent-coral);
+  color: #fff;
+  font-weight: 600;
+}
+
+.workbook-notebook {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}

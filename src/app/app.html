@@ -1,0 +1,27 @@
+<div class="sketchbook-shell">
+  <app-sketch-header />
+
+  @if (workbook.errorMessage() && workbook.hasWorkbook()) {
+    <div class="inline-error sketch-card" role="alert">
+      <span>⚠️ {{ workbook.errorMessage() }}</span>
+      <button
+        type="button"
+        class="sketch-btn sketch-btn--sm"
+        (click)="workbook.errorMessage.set(null)"
+      >
+        Dismiss
+      </button>
+    </div>
+  }
+
+  <main class="sketchbook-main">
+    @if (workbook.hasWorkbook()) {
+      <section class="workbook-notebook">
+        <app-sheet-tabs />
+        <app-spreadsheet-grid />
+      </section>
+    } @else {
+      <app-file-dropzone />
+    }
+  </main>
+</div>
