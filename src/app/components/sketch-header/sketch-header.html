@@ -50,13 +50,6 @@
         </button>
         <button
           type="button"
-          class="sketch-btn sketch-btn--sm sketch-btn--yellow"
-          (click)="onLoadSample()"
-        >
-          🎨 Load Sample Sketchbook (.xlsx)
-        </button>
-        <button
-          type="button"
           class="sketch-btn sketch-btn--sm sketch-btn--mint export-btn"
           (click)="onExport()"
         >
@@ -64,11 +57,11 @@
         </button>
         <button
           type="button"
-          class="sketch-btn sketch-btn--sm"
-          (click)="onCloseWorkbook()"
-          title="Return to upload screen"
+          class="sketch-btn sketch-btn--sm sketch-btn--coral exit-btn"
+          (click)="openExitConfirm()"
+          title="Exit workbook and return to start screen"
         >
-          ↩️ Reset
+          🚪 Exit
         </button>
       </div>
     } @else {
@@ -80,3 +73,40 @@
     }
   </div>
 </header>
+
+@if (showExitConfirm()) {
+  <div
+    class="exit-modal-backdrop"
+    (click)="onBackdropClick($event)"
+    data-testid="exit-confirm-backdrop"
+  >
+    <div
+      class="exit-modal sketch-card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="exit-modal-title"
+    >
+      <span class="sketch-badge exit-modal-badge">Hold on!</span>
+      <h2 id="exit-modal-title" class="exit-modal-title font-hand">Exit Sketchbook?</h2>
+      <p class="exit-modal-body">
+        @if (workbook.isDirty()) {
+          Are you sure you want to exit? Any unexported edits to your spreadsheet will be cleared.
+        } @else {
+          Are you sure you want to close this workbook and return to the start screen?
+        }
+      </p>
+      <div class="exit-modal-actions">
+        <button type="button" class="sketch-btn sketch-btn--sm" (click)="cancelExit()">
+          Cancel
+        </button>
+        <button
+          type="button"
+          class="sketch-btn sketch-btn--sm sketch-btn--coral"
+          (click)="confirmExit()"
+        >
+          Yes, Exit
+        </button>
+      </div>
+    </div>
+  </div>
+}

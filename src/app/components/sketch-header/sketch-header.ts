@@ -1,4 +1,4 @@
-import { Component, ElementRef, inject, viewChild } from '@angular/core';
+import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { ExcelWorkbookService } from '../../services/excel-workbook.service';
 
 @Component({
@@ -6,9 +6,13 @@ import { ExcelWorkbookService } from '../../services/excel-workbook.service';
   imports: [],
   templateUrl: './sketch-header.html',
   styleUrl: './sketch-header.scss',
+  host: {
+    '(document:keydown.escape)': 'onEscapeKey()',
+  },
 })
 export class SketchHeader {
   protected readonly workbook = inject(ExcelWorkbookService);
+  protected readonly showExitConfirm = signal(false);
   private readonly fileInput = viewChild<ElementRef<HTMLInputElement>>('headerFileInput');
 
   protected openFilePicker(): void {
@@ -32,7 +36,28 @@ export class SketchHeader {
     this.workbook.exportWorkbook();
   }
 
-  protected onCloseWorkbook(): void {
+  protected openExitConfirm(): void {
+    this.showExitConfirm.set(true);
+  }
+
+  protected cancelExit(): void {
+    this.showExitConfirm.set(false);
+  }
+
+  protected confirmExit(): void {
+    this.showExitConfirm.set(false);
     this.workbook.resetWorkbook();
+  }
+
+  protected onBackdropClick(event: MouseEvent): void {
+    if (event.target === event.currentTarget) {
+      this.cancelExit();
+    }
+  }
+
+  protected onEscapeKey(): void {
+    if (this.showExitConfirm()) {
+      this.cancelExit();
+    }
   }
 }

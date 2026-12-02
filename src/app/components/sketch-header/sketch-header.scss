@@ -141,3 +141,58 @@
   opacity: 0;
   pointer-events: none;
 }
+
+.exit-btn {
+  color: #fff;
+}
+
+.exit-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(30, 30, 36, 0.48);
+  backdrop-filter: blur(2px);
+}
+
+.exit-modal {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  padding: 1.5rem 1.4rem 1.25rem;
+  background: var(--paper-bg);
+  box-shadow: var(--shadow-sketch-lg);
+}
+
+.exit-modal-badge {
+  position: absolute;
+  top: -13px;
+  right: 1.1rem;
+  background: var(--accent-yellow);
+  transform: rotate(2.5deg);
+}
+
+.exit-modal-title {
+  margin: 0 0 0.45rem;
+  font-size: 2rem;
+  line-height: 1.05;
+}
+
+.exit-modal-body {
+  margin: 0 0 1.25rem;
+  color: var(--ink-soft);
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
+.exit-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+
+  .sketch-btn--coral {
+    color: #fff;
+  }
+}
