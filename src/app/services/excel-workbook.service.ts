@@ -1,5 +1,6 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import * as XLSX from 'xlsx';
+import { ExcelTelemetryService } from './excel-telemetry.service';
 import {
   CellValue,
   ColumnDescriptor,
@@ -23,6 +24,7 @@ export function columnIndexToLetter(index: number): string {
 
 @Injectable({ providedIn: 'root' })
 export class ExcelWorkbookService {
+  private readonly telemetry = inject(ExcelTelemetryService);
   readonly fileName = signal<string | null>(null);
   readonly sheetNames = signal<string[]>([]);
   readonly activeSheet = signal<string>('');
@@ -130,7 +132,10 @@ export class ExcelWorkbookService {
     try {
       const buffer = await this.readFileAsArrayBuffer(file);
       const workbook = XLSX.read(buffer, { type: 'array' });
-      this.hydrateFromWorkbook(workbook, file.name);
+      if (this.hydrateFromWorkbook(workbook, file.name)) {
+        const stats = this.workbookStats();
+        this.telemetry.trackWorkbookLoaded(ext, stats.totalRows, stats.totalColumns, stats.sheetCount);
+      }
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Unable to parse spreadsheet.';
       this.errorMessage.set(`Could not read "${file.name}": ${message}`);
@@ -165,8 +170,16 @@ export class ExcelWorkbookService {
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sprintTasks), 'Sprint Tasks');
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(budgetTracker), 'Budget Tracker');
 
-    this.hydrateFromWorkbook(wb, 'sketchbook-demo.xlsx');
-    this.useFirstRowAsHeaders.set(true);
+    if (this.hydrateFromWorkbook(wb, 'sketchbook-demo.xlsx')) {
+      this.useFirstRowAsHeaders.set(true);
+      const stats = this.workbookStats();
+      this.telemetry.trackWorkbookLoaded(
+        'sample',
+        stats.totalRows,
+        stats.totalColumns,
+        stats.sheetCount,
+      );
+    }
   }
 
   selectSheet(name: string): void {
@@ -383,6 +396,7 @@ export class ExcelWorkbookService {
     XLSX.writeFile(wb, outputName);
     this.dirtyEditCount.set(0);
     this.lastExportedFile.set(outputName);
+    this.telemetry.trackFeatureAction('export_xlsx');
     return outputName;
   }
 
@@ -398,11 +412,11 @@ export class ExcelWorkbookService {
     this.lastExportedFile.set(null);
   }
 
-  private hydrateFromWorkbook(workbook: XLSX.WorkBook, sourceName: string): void {
+  private hydrateFromWorkbook(workbook: XLSX.WorkBook, sourceName: string): boolean {
     const names = workbook.SheetNames ?? [];
     if (names.length === 0) {
       this.errorMessage.set(`"${sourceName}" does not contain any worksheets.`);
-      return;
+      return false;
     }
 
     const parsedSheets: Record<string, SheetMatrix> = {};
@@ -423,6 +437,7 @@ export class ExcelWorkbookService {
     this.searchQuery.set('');
     this.sortState.set(null);
     this.lastExportedFile.set(null);
+    return true;
   }
 
   private normalizeMatrix(raw: unknown[][]): SheetMatrix {
